@@ -174,8 +174,7 @@ function bfs() {
       queue.push({
         row: nr,
         col: nc,
-        path: [...path,
- { row: nr, col: nc }]
+        path: [...path, { row: nr, col: nc }]
       });
     }
     
@@ -196,10 +195,7 @@ function bfs() {
         clearInterval(interval);
         won = true;
         msgEl.textContent =
-          `Shortest path found: 
-${path.length - 1}
- steps, Explored:
- ${visited.size} cells`;
+          `Shortest path found: ${path.length - 1} steps, Explored: ${visited.size} cells`;
         return;
       }
 
@@ -209,10 +205,8 @@ ${path.length - 1}
       player = { ...pos };
       moves = i;
 
-      // Save every cell the ball 
-passes through
-      pathCells.add(key
-(pos.row, pos.col));
+      // Save every cell the ball passes through
+      pathCells.add(key(pos.row, pos.col));
 
       render();
 
@@ -220,12 +214,10 @@ passes through
       pathCells.forEach(k => {
         const [r, c] = k.split(',');
         const cell = document.querySelector(
-          `.cell:nth-child(${Number(r) * cols +
- Number(c) + 1})`
+          `.cell:nth-child(${Number(r) * cols + Number(c) + 1})`
         );
 
-        if (cell && !(Number(r) === start.row 
-&& Number(c) === start.col)) {
+        if (cell && !(Number(r) === start.row && Number(c) === start.col)) {
           cell.classList.add('path-found');
         }
       });
@@ -238,8 +230,7 @@ passes through
 }
 
 // BFS button
-document.getElementById('animateBtn'
-).addEventListener('click', () => {
+document.getElementById('animateBtn').addEventListener('click', () => {
   player = { ...start };
   moves = 0;
   visited = new Set([key(start.row, start.col)]);
@@ -249,20 +240,6 @@ document.getElementById('animateBtn'
 
   bfs();
 });
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 //RANDOM START & GOAL
 //Random Button
